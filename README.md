@@ -6,6 +6,14 @@ Aftershift is a single-player 3D racing game for phones and desktop browsers. St
 
 GitHub Pages serves the game from the `docs/` folder on the `main` branch.
 
+## Release an update
+
+1. Start a branch from the latest `main`. Edit the game in `docs/` and run the tests below. For changes to versioned files, update the corresponding cache keys in `docs/index.html`.
+2. Open a pull request into `main`. **Aftershift release checks** validates the JavaScript, game tests and asset paths. Review the changes and try the game locally. A passing check alone does not publish anything.
+3. Merge the reviewed version to approve release. [GitHub Pages](https://github.com/benrossen/aftershift/actions) automatically publishes `main/docs`. Check the deployment result and start a race on the [live site](https://benrossen.github.io/aftershift/).
+
+To roll back, use **Revert** on the merged pull request and merge the resulting pull request after its checks pass. The same publishing process restores the previous game.
+
 ## Run locally
 
 Serve the contents of `docs` from one origin. For a local session, run `python3 -m http.server 8000 --directory docs` from the project root and open [localhost](http://localhost:8000/). The game requires WebGL 2. Web Audio is optional. All assets ship with the game, so there’s no build step, account setup or need for third-party requests.
@@ -76,7 +84,7 @@ Unsaved drafts last only during the current session and may be replaced by selec
 With Node 22 or later, run the tests from the project root.
 
 ```sh
-(for test in tests/*.mjs; do node "$test" || exit 1; done)
+node --test tests/*.mjs
 ```
 
 The suite checks circuits, race physics, garage models, driver visibility and animation, lighting, tailpipes, engine tuning, audio synthesis, career progress and saved builds. The suite includes `tests/specs.mjs` to check the stock car data, power curves, gear changes and acceleration targets.
