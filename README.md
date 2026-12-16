@@ -9,10 +9,10 @@ GitHub Pages serves the game from the `docs/` folder on the `main` branch.
 ## Release an update
 
 1. Start a branch from the latest `main`. Edit the game in `docs/` and run the tests below. For changes to versioned files, update the corresponding cache keys in `docs/index.html`.
-2. Open a pull request into `main`. **Aftershift release checks** validates the JavaScript, game tests and asset paths. Review the changes and try the game locally. A passing check alone does not publish anything.
-3. Merge the reviewed version to approve release. [GitHub Pages](https://github.com/benrossen/aftershift/actions) automatically publishes `main/docs`. Check the deployment result and start a race on the [live site](https://benrossen.github.io/aftershift/).
+2. Open a pull request into `main`. Include the local test results and how to try the change. Run the checks again if the code changes. GitHub requires a pull request. The maintainer verifies the tests locally before merging.
+3. Merge the reviewed version to approve release. GitHub Pages publishes the contents of `docs/` on `main` automatically. Check the [deployment result](https://github.com/benrossen/aftershift/actions) and start a race on the [live site](https://benrossen.github.io/aftershift/).
 
-To roll back, use **Revert** on the merged pull request and merge the resulting pull request after its checks pass. The same publishing process restores the previous game.
+To roll back, use **Revert** on the merged pull request, test the resulting change locally, then review and merge the revert. The same publishing process restores the previous game.
 
 ## Run locally
 
@@ -81,10 +81,10 @@ Unsaved drafts last only during the current session and may be replaced by selec
 
 ## Validation
 
-With Node 22 or later, run the tests from the project root.
+With Node 22 or later, run the following command from the project root. It checks the syntax of the browser scripts and runs every test, including a check that the site loads assets under `/aftershift/`.
 
 ```sh
-node --test tests/*.mjs
+node scripts/check-release.mjs
 ```
 
 The suite checks circuits, race physics, garage models, driver visibility and animation, lighting, tailpipes, engine tuning, audio synthesis, career progress and saved builds. The suite includes `tests/specs.mjs` to check the stock car data, power curves, gear changes and acceleration targets.
