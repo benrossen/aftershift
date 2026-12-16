@@ -6,6 +6,14 @@ Aftershift is a single-player 3D racing game for phones and desktop browsers. St
 
 GitHub Pages serves the game from the `docs/` folder on the `main` branch.
 
+## Release an update
+
+1. Start a branch from the latest `main`. Edit the game in `docs/` and run the tests below. For changes to versioned files, update the corresponding cache keys in `docs/index.html`.
+2. Open a pull request into `main`. Include the local test results and how to try the change. Run the checks again if the code changes. GitHub requires a pull request. The maintainer verifies the tests locally before merging.
+3. Merge the reviewed version to approve release. GitHub Pages publishes the contents of `docs/` on `main` automatically. Check the [deployment result](https://github.com/benrossen/aftershift/actions) and start a race on the [live site](https://benrossen.github.io/aftershift/).
+
+To roll back, use **Revert** on the merged pull request, test the resulting change locally, then review and merge the revert. The same publishing process restores the previous game.
+
 ## Run locally
 
 Serve the contents of `docs` from one origin. For a local session, run `python3 -m http.server 8000 --directory docs` from the project root and open [localhost](http://localhost:8000/). The game requires WebGL 2. Web Audio is optional. All assets ship with the game, so there’s no build step, account setup or need for third-party requests.
@@ -73,10 +81,10 @@ Unsaved drafts last only during the current session and may be replaced by selec
 
 ## Validation
 
-With Node 22 or later, run the tests from the project root.
+With Node 22 or later, run the following command from the project root. It checks the syntax of the browser scripts and runs every test, including a check that the site loads assets under `/aftershift/`.
 
 ```sh
-(for test in tests/*.mjs; do node "$test" || exit 1; done)
+node scripts/check-release.mjs
 ```
 
 The suite checks circuits, race physics, garage models, driver visibility and animation, lighting, tailpipes, engine tuning, audio synthesis, career progress and saved builds. The suite includes `tests/specs.mjs` to check the stock car data, power curves, gear changes and acceleration targets.
