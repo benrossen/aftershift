@@ -1,0 +1,314 @@
+/* AFTERSHIFT • driving instruments. Keep the racing line and the mirrors clear. */
+#drive{
+ --fire:#ff4825;--ivory:#fffaee;--asphalt:#171612;
+ --edge:clamp(15px,2.65vw,56px);
+ --pedal:clamp(64px,min(7.2vw,11dvh),118px);
+ --low:calc(var(--bottom) + clamp(14px,4dvh,52px));
+ --signalTop:calc(var(--top) + clamp(12px,3.5dvh,48px));
+ --tachoWidth:clamp(156px,min(19vw,33dvh),348px);
+ --glass:#12110fd4;
+ --caps:var(--narrow,Speed,sans-serif);
+ --gauge:var(--mono,monospace);
+ --copy:var(--sans,Barlow,sans-serif);
+}
+#drive .hud{
+ color:var(--ivory);font:600 1rem var(--copy);font-variant-numeric:tabular-nums;
+ text-shadow:0 1px 4px #1009019c;
+ background:linear-gradient(#140d0873,transparent 19%,transparent 76%,#140d084d);
+}
+#drive :is(.hud,.paused) button{cursor:pointer;opacity:1}
+#drive :is(.hud,.paused) button:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+
+/* The timing slate */
+.trackInfo,.raceTools{display:flex;position:absolute;align-items:stretch;top:var(--signalTop)}
+.trackInfo{
+ left:var(--lhs);font-size:clamp(26px,min(3.35vw,6.6dvh),59px);isolation:isolate;
+ text-shadow:none;min-height:1.65em;white-space:nowrap;
+}
+.trackInfo:before,.raceRank:before,.raceLap:before{
+ content:"";position:absolute;inset:0;z-index:-1;transform:skewX(-9deg);
+}
+.trackInfo:before{background:var(--glass)}
+.trackInfo>div{position:relative;padding:.17em .39em .18em}
+.trackInfo .raceRank:before{background:var(--fire)}
+.trackInfo .raceLap:before{border-right:1px solid #fffcf04a}
+.trackInfo span,.sessionInfo{
+ font:600 clamp(12px,1.03vw,18px)/1.1 var(--gauge);letter-spacing:.024em;text-transform:uppercase
+}
+.trackInfo .raceRank{color:#130c06}
+.trackInfo :is(.raceRank,.raceLap){display:grid;grid-template-columns:auto auto;align-items:end;gap:.02em .17em}
+.trackInfo :is(.raceRank,.raceLap) span:first-child{grid-column:span 2;align-self:start}
+#drive .trackInfo b{font:400 1em/1 var(--caps);letter-spacing:.006em}
+.trackInfo .chronograph{display:flex;flex-direction:column;justify-content:space-between;gap:.09em;padding-right:.54em}
+.chronograph span{color:#e8e2d6}
+#drive .trackInfo #time{font:600 .75em/1 var(--gauge);letter-spacing:-.045em}
+.raceTools{right:var(--rhs);gap:5px}
+.raceTools .toolSwitch{
+ min-width:44px;min-height:44px;width:clamp(44px,min(4.8vw,7.6dvh),75px);aspect-ratio:1;
+ background:#171614bd;color:var(--ivory);font-size:clamp(20px,1.9vw,34px);transform:skewX(-9deg);
+}
+.raceTools .ico{transform:skewX(9deg)}
+.hud .mini{
+ position:absolute;left:var(--lhs);top:auto;
+ bottom:calc(var(--low) + var(--pedal) + 4dvh);
+ width:var(--tachoWidth);height:calc(var(--tachoWidth)*.76);
+ overflow:visible;filter:drop-shadow(0 2px 2px #100801b8);
+}
+.hud .proximity{top:50%;filter:drop-shadow(0 2px 4px #0a0303d0)}
+.hud .proximity i{
+ height:clamp(32px,7dvh,76px);width:clamp(16px,1.8vw,33px);
+ background:#ffb438;clip-path:polygon(0 50%,100% 0,100% 25%,46% 50%,100% 75%,100% 100%);
+}
+
+/* Tachometer. Keep the SVG sweep and the digital readouts on the same scale. */
+.tach{
+ position:absolute;right:var(--rhs);bottom:calc(var(--low) + var(--pedal) + 3dvh);
+ width:var(--tachoWidth);aspect-ratio:220/173;font-size:var(--tachoWidth);
+ text-shadow:0 1px 4px #0d0907e3;color:var(--ivory);font-variant-numeric:tabular-nums;
+}
+.tach svg{display:block;width:100%;height:100%;overflow:visible}
+.tach svg text{text-anchor:middle;font:600 14px var(--gauge);letter-spacing:-.06em;text-shadow:none}
+.tach .tachCore{
+ position:absolute;inset:34% 20% auto;display:flex;align-items:center;justify-content:center;
+ flex-wrap:wrap;text-align:center;gap:.012em .034em;
+}
+#drive .tachCore b{
+ font:400 .259em/1 var(--caps);width:100%;
+ letter-spacing:-.015em;transform:skewX(-4deg);text-indent:-.03em;
+}
+.tachCore span,.tachoCaption{font:600 max(12px,.066em)/1 var(--gauge);letter-spacing:.025em;text-transform:uppercase}
+.tachCore strong{
+ background:var(--fire);color:#140e09;text-shadow:none;
+ font:400 max(19px,.119em)/1.1 var(--caps);
+ min-width:1.1em;padding:0 .1em;text-align:center;transform:skewX(-6deg);
+}
+.tachoCaption{
+ position:absolute;left:0;right:0;bottom:1%;text-align:center;color:#e2ddd3;
+ font-size:max(12px,.059em);letter-spacing:0;
+}
+.tach.redline .tachoCaption,.tach.redline .sweep{color:#ff6542}
+.tach.redline .tachCore strong{background:var(--ivory)}
+
+/* Starting lights and situational prompts */
+.startFrame,.coach{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+.startFrame{
+ top:calc(var(--top) + 2.4dvh);font-size:clamp(40px,9.9dvh,135px);width:1.6em;
+}
+#drive .startCount{
+ display:block;color:var(--ivory);
+ background:linear-gradient(to right,var(--fire) var(--cue),var(--glass) var(--cue)) no-repeat bottom/100% 6%,var(--glass);
+ font:400 1em/1.19 var(--caps);transform:skewX(-8deg);
+ text-shadow:none;padding-bottom:.055em;
+}
+#drive [data-cue="0"] .startCount{color:#140b05;background:var(--fire);animation:launchWord .75s ease-out both}
+@keyframes launchWord{0%{transform:scale(.75) skewX(-8deg)}22%{transform:scale(1.06) skewX(-8deg)}65%{opacity:1}100%{opacity:0}}
+.startTips{
+ position:absolute;left:50%;bottom:var(--low);transform:translateX(-50%);
+ font:600 clamp(14px,1.12vw,20px)/1.25 var(--copy);padding:.36em .82em;white-space:nowrap;
+ background:var(--glass);
+}
+.keys{display:none}
+@media(pointer:fine) and (min-width:720px){
+ #drive .keys{display:inline}
+ #drive .touch{display:none}
+}
+.coach{
+ top:calc(var(--top) + 15dvh);color:var(--ivory);background:var(--glass);
+ font:400 clamp(20px,min(2.2vw,4dvh),43px)/1.18 var(--caps);text-transform:uppercase;
+ padding:.24em .75em;letter-spacing:.04em;
+ transform:translateX(-50%) skewX(-7deg);text-shadow:none;white-space:nowrap;
+}
+.coach:empty{display:none}
+.coach.urgent{background:var(--fire);color:#190b08}
+.coach.edge{background:#ffc452;color:#1d1608}
+.coach.urgent:before,.coach.urgent:after{
+ content:"";position:absolute;top:0;bottom:0;left:-.29em;width:.17em;background:inherit;
+}
+.coach.urgent:after{left:auto;right:-.29em}
+
+/* The two steering controls share a thumb arc, separated by a neutral strip. */
+#drive .pads{bottom:var(--low);gap:clamp(5px,.72vw,14px)}
+#drive .pedal{
+ position:relative;isolation:isolate;width:var(--pedal);height:var(--pedal);border:0;border-radius:0;
+ background:transparent;color:var(--ivory);font:400 clamp(20px,min(2vw,3.4dvh),32px)/1 var(--caps);
+ letter-spacing:.02em;text-transform:uppercase;text-shadow:0 1px 4px #04020170;
+}
+#drive .pedal:before,#drive .pedal:after{
+ content:"";position:absolute;inset:0;z-index:-1;
+ border:1.5px solid #fff9e89c;background:linear-gradient(110deg,#1916129e,#17120dd1);
+}
+#drive .pedal.left:before{border-radius:60% 0 0 60%;border-right-color:#fff4}
+#drive .pedal.right:before{border-radius:0 60% 60% 0;border-left-color:#fff4}
+#drive .pedal:after{display:none}
+#drive .pedal .ico{font-size:1.35em}
+#drive .pedal.brake{width:calc(var(--pedal)*1.35)}
+#drive .pedal:is(.brake,.gas):before{transform:skewX(-8deg)}
+#drive .pedal.brake:before{border-color:#ff775b;background:#43130dd6}
+#drive .pedal:is(.brake,.gas):after{
+ display:block;inset:auto 15% 10% 10%;height:6%;border:none;transform:skewX(-8deg);
+ background:repeating-linear-gradient(90deg,currentColor 0 7%,transparent 7% 13%);opacity:.53;
+}
+#drive .pedal.brake:after{color:#ff8065}
+#drive .pedal.down{color:#14110c;text-shadow:none}
+#drive .pedal.down:before,.raceTools .toolSwitch:active{background:var(--ivory);color:#15130f}
+#drive .pedal.brake.down:before{background:var(--fire)}
+#drive .pedal.brake.down:after{color:inherit}
+@media(hover:hover){
+ #drive .pedal:hover:before{border-color:white}
+ .raceTools .toolSwitch:hover{background:var(--ivory);color:#15130f}
+}
+/* Tall phones put the instruments above the racing line. The central
+   lower third stays open for the rear of the player's car. */
+@media(orientation:portrait){
+ #drive{
+  --signalTop:calc(var(--top) + clamp(10px,2.5dvh,35px));
+  --pedal:clamp(54px,18.5vw,115px);--edge:clamp(10px,3.6vw,32px);
+  --tachoWidth:clamp(115px,min(33vw,22dvh),264px);
+  --dialTop:calc(var(--signalTop) + clamp(61px,12vw,100px));
+ }
+ .hud .mini,.tach{bottom:auto;top:var(--dialTop)}
+ .hud .mini{width:calc(var(--tachoWidth)*.92);height:calc(var(--tachoWidth)*.79)}
+ .trackInfo{font-size:clamp(21px,5.4vw,46px);min-height:44px}
+ .trackInfo>div{padding:.18em .31em}
+ .trackInfo span{font-size:clamp(12px,2.55vw,17px)}
+ .startFrame{top:var(--dialTop);font-size:min(14vw,7.65dvh)}
+ .startTips{bottom:calc(var(--low) + var(--pedal)*1.15 + 10px);font-size:14px}
+ .coach{top:var(--dialTop);font-size:clamp(17px,4.4vw,30px);padding:.36em .42em;letter-spacing:0}
+ #drive .pedal{height:calc(var(--pedal)*1.15)}
+ #drive .pedal.brake{width:calc(var(--pedal)*1.45)}
+ #drive .pedal.brake:has(+.gas:not([hidden])){width:calc(var(--pedal)*1.12)}
+}
+@media(orientation:portrait) and (max-width:445px){
+ .trackInfo>div{padding:.18em .27em}
+ .trackInfo .chronograph{padding-right:.32em}
+ .trackInfo .chronograph span{letter-spacing:-.032em}
+ .raceTools{gap:2px}
+ .tachoCaption{display:none}
+ .tach .tachCore{top:32%}
+ .hud .mini{left:calc(var(--lhs) - 4px)}
+ .tach{right:calc(var(--rhs) - 4px)}
+}
+@media(orientation:portrait) and (max-width:365px){
+ .trackInfo{font-size:20px}
+ .trackInfo :is(.raceRank,.raceLap){column-gap:.11em}
+ .trackInfo .chronograph span{letter-spacing:-.08em}
+ .trackInfo>div{padding-left:.22em;padding-right:.22em}
+ .trackInfo .chronograph{padding-right:.23em}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #drive{
+  --pedal:clamp(55px,16dvh,82px);--edge:clamp(12px,2.4vw,30px);
+  --tachoWidth:clamp(114px,33dvh,180px);
+  --signalTop:calc(var(--top) + 3.1dvh);--low:calc(var(--bottom) + 3.2dvh);
+ }
+ .trackInfo{font-size:clamp(20px,5.6dvh,31px);min-height:41px}
+ .trackInfo span{font-size:12px}
+ .trackInfo>div{padding:.15em .33em}
+ .raceTools{gap:3px}
+ .raceTools .toolSwitch{width:44px}
+ .tach,.hud .mini{bottom:calc(var(--low) + var(--pedal) + 2.4dvh)}
+ .hud .mini{height:calc(var(--tachoWidth)*.7)}
+ .tach .tachCore{top:32%}
+ .coach{top:calc(var(--top) + 8dvh)}
+ .hud .proximity{top:40%}
+}
+@media(orientation:landscape) and (max-height:445px){
+ .tachoCaption{display:none}
+}
+@media(orientation:landscape) and (max-width:710px){
+ #drive{--pedal:max(48px,min(13vw,16dvh));--tachoWidth:clamp(106px,20.5vw,142px)}
+ .trackInfo>div{padding:.17em .27em}
+ .trackInfo .chronograph{padding-right:.3em}
+ .trackInfo span{letter-spacing:-.02em}
+ .tachoCaption{display:none}
+ .coach{top:calc(var(--signalTop) + 46px)}
+}
+@media(orientation:landscape) and (min-width:711px) and (max-width:1050px){
+ .coach{top:calc(var(--signalTop) + 57px)}
+}
+@media(orientation:landscape) and (max-width:510px){
+ .trackInfo{font-size:20px}
+ .trackInfo .chronograph span{letter-spacing:-.075em}
+}
+
+/* Pause slate */
+#drive .paused{
+ position:absolute;inset:0;display:flex;flex-direction:column;align-items:start;
+ justify-content:safe center;overflow:auto;touch-action:pan-y;
+ padding:calc(var(--top) + 5dvh) var(--rhs) calc(var(--bottom) + 5dvh) var(--lhs);
+ background:linear-gradient(90deg,#0b0907e8,#171411ba 54%,#1714116e);
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ color:var(--ivory);
+}
+#drive:has(.paused:not([hidden])){touch-action:pan-y}
+#drive .paused .pitStop{
+ flex:none;background:none;border:0;margin:auto 0 auto clamp(0px,4vw,128px);
+ width:min(calc(100% - 4vw),640px);padding:0;top:auto;
+}
+.pauseTitle,.nameplate{display:flex;gap:14px;align-items:center;justify-content:space-between}
+.pauseTitle h1#pauseTitle{
+ font:400 clamp(55px,min(9.6vw,13dvh),128px)/1.12 var(--caps);
+ letter-spacing:-.015em;color:var(--ivory);transform:none;text-transform:uppercase;
+}
+.sessionInfo{line-height:1.6;text-align:right;font-size:clamp(13px,1.14vw,17px)}
+.pitStop :is(.nameplate,.controlsGuide){
+ font:500 clamp(16px,1.3vw,19px)/1.42 var(--copy);color:#f6f1e6;
+}
+.pitStop .nameplate{
+ gap:10px;border-block:1px solid #f9f5ec57;padding:12px 0;
+ overflow-wrap:anywhere;margin:1.5dvh 0 4dvh;font-weight:700;
+}
+.nameplate .ico{color:var(--fire);font-size:23px}
+.nameplate span{margin-left:auto;color:#e4ded3;text-align:right}
+.pitStop .controlsGuide{margin:1em 0 4dvh}
+.switchBank,.pitActions{display:grid;gap:5px;grid-template-columns:repeat(4,1fr)}
+.pitActions{grid-template-columns:1.65fr 1fr 1fr;gap:9px}
+.pitStop button{
+ background:#171411b3;border:1px solid #fff7e64d;
+ min-height:51px;align-items:center;justify-content:center;padding:.5em .25em;
+ color:var(--ivory);font:400 clamp(19px,2vw,26px)/1.3 var(--caps);text-transform:uppercase;
+}
+.switchBank button{flex-direction:column;gap:.1em}
+.switchBank span{font:600 clamp(12px,1.2vw,17px) var(--gauge)}
+.switchBank strong{font-weight:400}
+.pitStop [data-control="resume"]{background:var(--fire);color:#180e06;border-color:transparent}
+.pitStop button:is(:hover,:focus-visible,:active){color:#171411;background:var(--ivory)}
+@media(orientation:portrait){
+ #drive .paused .pitStop{margin:auto;width:100%}
+ .pauseTitle h1#pauseTitle{font-size:clamp(46px,13vw,82px)}
+ .sessionInfo{font-size:12px}
+ .pitActions{grid-template-columns:1fr 1fr;gap:6px}
+ .pitActions [data-control="resume"]{grid-column:span 2}
+ .switchBank button{min-height:68px}
+}
+@media(orientation:portrait) and (max-width:400px){
+ .switchBank{grid-template-columns:1fr 1fr}
+ .switchBank button{flex-direction:row;justify-content:space-between;padding:9px 11px;min-height:46px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #drive .paused{padding-top:calc(var(--top) + 3dvh);padding-bottom:calc(var(--bottom) + 3dvh)}
+ #drive .paused .pitStop{margin:auto;width:100%}
+ .pauseTitle h1#pauseTitle{font-size:clamp(40px,12dvh,64px)}
+ .pitStop .nameplate{padding:5px 0;margin:1.5dvh 0 2.5dvh}
+ .pitStop button{min-height:44px;padding:5px 6px}
+ .switchBank button{gap:8px;flex-direction:row}
+ .pitStop .controlsGuide{margin:2.5dvh 0}
+ .pitStop :is(.nameplate,.controlsGuide){font-size:15px}
+}
+@media(orientation:landscape) and (max-width:520px){
+ .switchBank button{gap:0;flex-direction:column}
+ .pitActions{gap:5px}
+}
+@media(orientation:landscape) and (max-width:730px){
+ .startTips{display:none}
+ .startFrame{left:54%}
+}
+@media(orientation:landscape) and (max-width:510px){
+ .startFrame{left:59%;font-size:34px}
+}
+@media(orientation:portrait) and (max-height:657px){
+ .startTips{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #drive [data-cue="0"] .startCount{animation:none}
+}

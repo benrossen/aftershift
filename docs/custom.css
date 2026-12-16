@@ -1,0 +1,152 @@
+/* Extended workshop and driver's fitting room */
+nav{gap:clamp(14px,3vw,60px)}
+@media(orientation:landscape) and (max-width:1060px){
+ nav{gap:2.3vw}nav button{font-size:clamp(15px,1.8vw,18px);gap:.37em}
+}
+@media(orientation:landscape) and (max-width:890px){
+ nav button .ico{display:none}
+}
+@media(orientation:landscape) and (max-width:670px){
+ nav{gap:2.1vw}nav button{font-size:14px}
+ .tools strong{padding-right:6px;margin-right:0;font-size:14px}
+ .tools .iconbtn{width:32px}
+}
+@media(orientation:portrait){
+ nav{gap:1vw}nav button{font-size:clamp(14px,3.95vw,23px);letter-spacing:.025em;gap:.3em}
+}
+@media(orientation:portrait) and (max-width:413px){
+ nav button .ico{display:none}
+ nav button{font-size:clamp(15px,4.3vw,18px)}
+}
+.loadDriver{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--lime)}
+.carTabs{grid-template-columns:repeat(6,auto);column-gap:1px}
+.carTabs button{font:500 clamp(16px,1.23vw,22px) Speed,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.carTabs button.on{background:linear-gradient(0deg,#ff724c1b,transparent)}
+#tuneBar,.driverViews{display:flex;align-items:center;position:relative;justify-content:center;gap:8px;min-height:42px;margin-bottom:1dvh}
+#tuneBar button,.driverViews button,.lightMode button,.beamOptions button{color:#e1eaf2;font-size:clamp(14px,1.03vw,20px);padding:0 1.5em;border:1px solid #d6e4f324;background:#d6e4f308;min-height:42px;white-space:nowrap}
+#tuneBar button:first-child,.driverViews button[aria-pressed=true],.lightMode button[aria-pressed=true],.beamOptions button[aria-pressed=true]{color:var(--lime);border-color:#ff724c77;background-color:#ff724c0a}
+#tuneBar button[aria-pressed=true]{background-color:var(--lime);color:#0c141e;border-color:var(--lime)}
+#revReadout{position:relative;isolation:isolate;background:#ffffff10;color:white;font-size:clamp(15px,1.18vw,23px);font-weight:700;font-variant-numeric:tabular-nums}
+#revReadout:after{content:"";position:absolute;right:0;top:0;bottom:0;width:var(--rev);background:linear-gradient(90deg,#ffffff05,#ff724c69);border-right:3px solid var(--lime);left:0;z-index:-1}
+.revving #facts,.powered .cameraAngles,.showDyno .disc{display:none}
+.showDyno #studio{visibility:hidden}
+#dyno{position:absolute;inset:2% 1% 1%;display:none;grid-template-rows:auto minmax(0,1fr) auto;row-gap:8px;color:#bfcad5;font-size:clamp(14px,1.1vw,22px)}
+.showDyno #dyno{display:grid}
+.curveHeader,.curveTicks{display:flex;align-items:center;gap:14px}
+.curveHeader b{margin-right:auto;color:white}
+.curveHeader span:before,.curveHeader strong:before{content:"";width:14px;display:inline-block;margin-right:5px;vertical-align:middle;border-top:2px dashed currentColor}
+.curveHeader strong{color:var(--lime)}
+.curveHeader strong:before{border-top-style:solid}
+.curveTicks{justify-content:space-between;font-variant-numeric:tabular-nums}
+.readCurve{position:relative;border-bottom:1px solid #bccce85c;border-left:1px solid #bccce85c;background:linear-gradient(#ccdfff1c 1px,transparent 1px) top left/100% 25%,linear-gradient(to left,#ccdfff1c 1px,transparent 1px) top left/25% 100%}
+.readCurve svg{width:100%;height:100%;display:block;position:absolute}
+.cursor{position:absolute;top:0;bottom:0;border-left:2px solid #f4f9ff;box-shadow:0 0 8px #ffffff99}
+.throttle,.lightMode,.lampPicker>div:first-child,.racerColors>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(14px,1vw,20px);color:#e3ebf4;font-weight:600}
+.throttle input{flex:1;height:37px;accent-color:var(--lime);margin:0;padding:0}
+.throttle output{width:3em;text-align:right;font-variant-numeric:tabular-nums;color:var(--lime)}
+.throttle label{font:inherit;color:inherit;text-transform:none;letter-spacing:0}
+.lightMode>div,.beamOptions{display:flex;align-items:center;gap:3px}
+.lightMode button,.beamOptions button{padding:0 .92em;min-height:37px}
+.beamOptions button{flex:1}
+.lampPicker>div span{font-weight:500;color:var(--dim)}
+.lampSwatches{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:4px;margin-top:6px}
+.lampOption{height:clamp(38px,5.5dvh,54px);border:1px solid #fff1;background:#1b2732;position:relative}
+.lampOption:before{content:"";position:absolute;width:min(64%,25px);aspect-ratio:1;border-radius:50%;background:var(--ink);box-shadow:0 0 10px color-mix(in srgb,var(--ink) 46%,transparent)}
+.lampOption[aria-pressed=true]{border-color:var(--lime);background:#ff724c13}
+.lampOption svg{position:relative;filter:drop-shadow(0 0 2px #000)}
+.lampOption[aria-pressed=false] svg{display:none}
+.lampOption[data-act$=":off"] svg{display:block;color:#d9e1e9}
+#game.factory:has(.platform.dim) .veil{background:radial-gradient(ellipse at 71% 47%,#101627 0,#050912 46%,#080e16)}
+.dim .disc{box-shadow:inset 0 -1px 0 #fff1,0 0 0 1px #fff1;background:radial-gradient(ellipse,#101323 20%,#222938 74%,#1a1d28)}
+#game.pilot .photo{opacity:0}
+#game.pilot .veil{background:radial-gradient(ellipse at 70% 45%,#253441,#0f1a25 50%,#070e17)}
+.profileTabs{grid-template-columns:repeat(3,1fr)}
+.driverFields{flex:1}
+.pilotStudio{--suit-ink:#ffc20a;position:relative;isolation:isolate;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 53% 40%,color-mix(in srgb,var(--suit-ink) 14%,transparent),transparent 67%)}
+.portraitPane{position:absolute;inset:0 0 66px;cursor:grab;touch-action:pan-y}
+.portraitPane:active{cursor:grabbing}
+.pilotStudio[data-view=body] .portraitPane{background:radial-gradient(ellipse 27% 4% at center 94%,#010307cb,transparent)}
+#raceBadge{position:absolute;top:0;right:1%;font:900 min(27vw,48dvh)/1 Speed,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px #dae3ff29;transform:skewX(-7deg);z-index:-1}
+.tagline{position:absolute;left:0;right:0;bottom:63px;pointer-events:none;padding:clamp(16px,6dvh,58px) 3% 14px;background:linear-gradient(transparent,#080e18d9 89%,#0d1620);text-shadow:0 2px 9px #0009}
+.tagline b{font:500 clamp(18px,1.65vw,28px) Speed,sans-serif;color:var(--lime)}
+.tagline h2{max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:clamp(30px,3.3vw,62px);line-height:1.1}
+.tagline span{font-size:clamp(14px,1.07vw,19px);color:#d2dce6}
+.driverViews{margin:0;position:absolute;bottom:0;left:0;right:0}
+.driverViews button{flex:1}
+.outfitLabel{font-size:16px;font-weight:700;margin-top:8px}
+.outfits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.outfit{border:1px solid #ffffff1c;background:linear-gradient(146deg,#273644b0,#18232cb0);padding:10px 4px;flex-direction:column;font-size:clamp(14px,1.05vw,19px);gap:5px;color:#d1dbe5}
+.outfit svg{height:clamp(48px,7dvh,96px);width:auto}
+.outfit[aria-pressed=true],.visorColor[aria-pressed=true]{color:var(--lime);background:#ff724c0c;border-color:var(--lime)}
+.racerColors>div label{display:flex;align-items:center;gap:8px;font:inherit;color:var(--lime);letter-spacing:0;text-transform:none;cursor:pointer}
+.racerColors input{width:32px;height:32px;padding:0;margin:0;border:0;background:transparent;cursor:pointer}
+.racerColors .colorGrid{grid-template-columns:repeat(8,1fr);margin-top:4px}
+.visorChoices>div{margin-top:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.visorColor{display:flex;flex-direction:column;border:1px solid #ffffff1f;background:#ffffff05;gap:5px;padding:7px 3px;color:#dfebf5;font-size:14px}
+.visorColor:before{content:'';width:80%;height:17px;clip-path:polygon(0% 0%,100% 0%,92% 85%,50% 100%,8% 85%);background:linear-gradient(155deg,#e9fcff 8%,var(--tone) 42%,#0a1024 99%)}
+@media(hover:hover){
+ .outfit:hover,.visorColor:hover,.racerColors button:hover,.lampOption:hover,#tuneBar button:hover,.driverViews button:hover,.beamOptions button:hover,.lightMode button:hover{border-color:#ffad90}
+}
+@media(max-height:660px),(max-width:1060px){
+ #tuneBar button,.driverViews button{min-height:36px;padding:0 .88em}
+ .carTabs button{font-size:15px}
+ .lampSwatches{gap:3px}
+ .driverViews{gap:4px}
+ .beamOptions button{padding:0 .5em}
+ .outfits{gap:5px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .carTabs button{font-size:14px}
+ #tuneBar,.driverViews{gap:5px;min-height:30px;margin:0}
+ #tuneBar button,.driverViews button{min-height:31px;font-size:13px;padding:0 .7em}
+ #dyno{font-size:12px;row-gap:4px}
+ .portraitPane{bottom:37px}
+ .tagline{bottom:36px;padding:20px 2% 6px}
+ .tagline h2{font-size:24px}.tagline b{font-size:16px}.tagline span{font-size:13px}
+ #raceBadge{font-size:33dvh}
+ .outfit{padding:5px 2px}.outfit svg{height:38px}
+ .lightMode button,.beamOptions button{font-size:13px;min-height:33px}
+}
+@media(orientation:portrait){
+ .platform #marque{min-height:24px}
+ .powered #marque{min-height:30px}
+ .platform #variant{font-size:clamp(22px,3.15dvh,38px)}
+ .platform #facts{flex-wrap:nowrap;white-space:nowrap}
+ .platform #facts span:first-of-type{overflow:hidden;text-overflow:ellipsis}
+ #tuneBar{position:absolute;top:-3px;right:0;gap:3px;min-height:30px;margin:0}
+ #tuneBar button{font-size:13px;padding:0 .6em;min-height:32px}
+ #tuneBar button .ico{display:none}
+ .powered #marque span{display:none}
+ .powered #facts,.powered #revReadout{font-size:clamp(12px,3.15vw,18px)}
+ #dyno{font-size:clamp(12px,3.2vw,16px);row-gap:4px}
+ .curveHeader,.curveTicks{gap:6px}
+ .pilotStudio{flex:0 0 40dvh}
+ .portraitPane{bottom:44px}
+ .tagline{bottom:44px;padding:4dvh 2% 7px}
+ .tagline b{font-size:16px}.tagline h2{font-size:27px}.tagline span{font-size:13px}
+ .driverViews{min-height:38px}
+ #raceBadge{font-size:42vw}
+ .outfit svg{height:clamp(36px,5dvh,65px)}
+ .driverShop .bench{gap:6px}
+ .outfits{gap:6px}
+ .outfit{padding:6px 4px;font-size:14px;gap:3px}
+ .racerColors .colorGrid button{min-height:36px}
+}
+@media(orientation:portrait) and (max-width:365px){
+ .platform #marque span{display:none}
+ .powered #marque{min-height:26px}
+ #tuneBar button{font-size:12px;padding:0 5px;min-height:28px}
+ .carTabs button{font-size:14px}
+ .pilotStudio{flex-basis:37dvh}
+ .tagline span{display:none}
+ .driverViews button{min-height:35px}
+ .driverViews{min-height:35px}
+}
+@media(orientation:landscape) and (max-width:725px){
+ .carTabs{display:flex;overflow:auto;scrollbar-width:thin;min-height:34px}
+ .carTabs button{padding:0 6px;flex:none}
+ .driverViews button,#tuneBar button,.lightMode button,.beamOptions button{font-size:12px;padding:0 .55em}
+ #tuneBar button .ico{display:none}
+ .racerColors .colorGrid{grid-template-columns:repeat(6,1fr)}
+ .outfits{grid-template-columns:1fr 1fr}
+}
