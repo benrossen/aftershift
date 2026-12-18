@@ -75,13 +75,13 @@ The 3D cars, track layouts and surrounding scenery are original approximations. 
 
 ## Saved progress
 
-Tap your name and balance in the top bar or open **Settings → Switch player**. Choose **New player** to start with a Corvette and $85,000. Each player has separate money, cars, driver, team, championships, records and settings. Change your name or helmet in **Driver**. Save any edits before switching.
+Aftershift keeps one automatic save in this browser on this device. Each new browser profile starts with its own $85,000 and Corvette. There's no sign-in or player menu. If two people share a device, use separate browser profiles to keep their saves apart. Progress stays local to the site and does not sync across devices.
 
-Profiles stay in this browser on this device and site. Anyone using the same browser can choose any profile. A fresh tab with existing saves asks who’s racing. Reloading keeps the selected player in that tab. Use different profiles when playing in two tabs. Opening the game at another address starts a separate save.
+Creating a team, signing a teammate, changing your garage and finishing a race all save immediately. Reopen the same game link in the same browser to continue. **Franchise** remembers your team, purse, calendar and standings. If you leave during a race, resume from the start of that round. A finished round pays out once.
 
-Aftershift imports the previous single-player save on the same site as one profile and keeps the original save as a backup. Old showroom cars map to the current nine, with the Vega GT becoming the Corvette. Builds on a current chassis keep their paint and purchased parts, and the game recalculates their performance from the installed parts. Earlier custom cars without a matching chassis retain their original performance.
+Unsaved drafts last only during the current session and may be replaced by selecting a different base car. Private browsing and clearing site data may remove progress. If storage is blocked, changes last only in the current tab.
 
-Unsaved drafts last only during the current session and may be replaced by selecting a different base car. Reloading mid-race retains the pre-race standings. Private browsing and clearing site data may remove progress.
+Aftershift can read existing Apex Racing saves on the same origin. Old showroom cars map to the current nine, with the Vega GT becoming the Corvette. Builds on a current chassis keep their paint and purchased parts, and the game recalculates their performance from the installed parts. Earlier custom cars without a matching chassis retain their original performance.
 
 ## Validation
 

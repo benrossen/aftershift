@@ -39,7 +39,7 @@ const stage=()=>`<section class="platform"><div class="plate"><div id="marque"><
  <div class="cameraAngles">${Object.entries(tools).map(([k,l])=>btn('shop:angle:'+k,l,'angle',`aria-label="${l} view" aria-pressed="false"`)).join('')}${btn('shop:specs','Specs','dataSheet','aria-label="Stock specs"')}</div>
  <div class="meters"></div></section>`
 
-export function workshop({p,main,modal,close,save,goPage,toast,testDrive,sound,signal}){
+export function workshop({p,main,modal,close,save,goPage,toast,testDrive,sound}){
  const tuner=makeTuner(sound,toast)
  let selected='',fromGarage=false,restore=false,view,all=true,tab='style',source,editing,draft,active=false,run=0,queued=false,factoryMode=false
  const testButton=btn('shop:test',icon('flag')+'Test drive','testDrive')
@@ -250,7 +250,7 @@ export function workshop({p,main,modal,close,save,goPage,toast,testDrive,sound,s
     for(const n of group.querySelectorAll('button'))n.setAttribute('aria-pressed','false')
    }else return
    if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;if(active&&factoryMode)refresh()})}
- },{signal})
+ })
  main.addEventListener('change',e=>{
    if(!active||!factoryMode)return
    const el=e.target,k=el.dataset.kit
@@ -268,6 +268,6 @@ export function workshop({p,main,modal,close,save,goPage,toast,testDrive,sound,s
    }else if(el.hasAttribute('data-job')){editing=el.value==='edit';fieldsPanel()}
    else return
    refresh(!['tone','overrun','boost','intake','cams','redline','tune','engine','weight','gearing'].includes(k))
- },{signal})
+ })
  return {garage,factory,stop,action,selectForFactory(){fromGarage=true},restoreSelection(){restore=true},refreshUnits(){if(active){if(factoryMode)refresh(false);else preview(viewed(),null,false)}}}
 }
