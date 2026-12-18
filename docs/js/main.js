@@ -1,25 +1,59 @@
 import {poster,mountCar,trackList,panorama,distance} from './poster.js'
-import {driverProfile} from './profile.js'
-import {pilotEditor} from './pilot.js'
+import {openPlayers} from './players.js'
+import {pilotEditor,badge} from './pilot.js'
 import {workshop} from './workshop.js'
-import {paint,drivers,migrate,defaultSave,current,recruit,entries,newCup,standings,complete,points} from './league.js'
+import {paint,drivers,defaultSave,current,recruit,entries,newCup,standings,complete,points} from './league.js'
 import {tracks} from './tracks.js'
 import {icon,money,safe,timer,short,emblem,outline,btn,primary,flagButton,swatches} from './ui.js'
 import {Sound} from './sound.js'
 const $=q=>document.querySelector(q)
 const main=$('#content'),head=$('#header'),dialog=$('#dialog'),game=$('#game'),drive=$('#drive')
-const sound=new Sound(),key='apex-motorsport-v1'
-let p=defaultSave(),canSave=true
-try{let value=JSON.parse(localStorage.getItem(key));if(value?.v===1||value?.v===2)p=migrate(value)}catch{canSave=false}
-p.driver=driverProfile(p.driver)
+const sound=new Sound(),players=openPlayers()
+const temporaryWarning='Storage unavailable. Progress lasts only in this tab.'
 let messageTimer
-function toast(msg){const t=$('#toast');clearTimeout(messageTimer);t.textContent=msg;t.className='show';messageTimer=setTimeout(()=>{t.className='';t.textContent=''},2900)}
-function save(){try{localStorage.setItem(key,JSON.stringify(p));canSave=true}catch{canSave=false;toast('Storage is unavailable. Progress lasts until you leave.')}}
-sound.enabled=p.options.audio
-let page='race',mode=p.franchise?.round<5?'franchise':p.series?.round<5?'series':'quick',live,teamColor=paint[0],openModal='',locked=false
+function toast(msg){
+ const t=$('#toast')
+ clearTimeout(messageTimer)
+ t.textContent=players.persistent||msg===temporaryWarning?msg:msg+' · '+temporaryWarning
+ t.className='show'
+ messageTimer=setTimeout(()=>{t.className='';t.textContent=''},2900)
+}
+function save(){
+ if(players.save())return
+ if(players.changed())queueMicrotask(checkOtherTab)
+ else toast(temporaryWarning)
+}
+function checkOtherTab(){
+ if(players.choose||!players.changed()||locked)return
+ if(live&&!live.finished)return
+ modal('Save changed','<p>This player’s progress changed in another tab. Reload the latest save before continuing. Unsaved changes here will be lost.</p>'+primary('reload','Reload save'),'changed')
+}
+window.addEventListener('storage',()=>{
+ if(dialog.open&&dialog.dataset.screen==='players')playerMenu()
+ else if(!dialog.open)checkOtherTab()
+})
+let page='race',mode,live,teamColor,locked=false
 let trial,trialCar,trialCourse
-const shop=workshop({p,main,modal,close,save,goPage,toast,testDrive,sound})
-const pilot=pilotEditor({p,main,goPage,save,toast})
+let p,shop,pilot,editors
+function loadPlayer(){
+ // Drop the previous player's unsaved drafts, editors and event listeners together.
+ if(editors){
+  leaveView()
+  editors.abort()
+  sound.stop()
+  close()
+ }
+ p=players.player
+ sound.enabled=p.options.audio
+ mode=p.franchise?.round<5?'franchise':p.series?.round<5?'series':'quick'
+ trial=trialCar=trialCourse=null
+ teamColor=paint[0]
+ editors=new AbortController()
+ const common={p,main,goPage,save,toast,signal:editors.signal}
+ shop=workshop({...common,modal,close,testDrive,sound})
+ pilot=pilotEditor({...common,canRename:name=>players.available(name,players.id)})
+ goPage('race')
+}
 const actNames={quick:'Quick Race',series:'Series',franchise:'Franchise'}
 const currentCup=()=>mode==='quick'?null:p[mode]
 const inCup=()=>currentCup()?.round<5
@@ -29,17 +63,66 @@ const segment=(action,items,value)=>`<div class="segments">${items.map(([k,t])=>
 function header(){
  head.innerHTML=btn('page:race',emblem,'brand','aria-label="Aftershift home"')+
  '<nav>'+['race','garage','factory','pilot','team'].map(pg=>btn('page:'+pg,'<span>'+(pg==='pilot'?'driver':pg)+'</span>',(page===pg||(page==='cup'&&pg==='race'))?'active':'')).join('')+'</nav>'+
- `<div class="tools"><strong>${icon('cash')}${money(p.money)}</strong>${btn('sound',icon(p.options.audio?'sound':'mute'),'iconbtn',`aria-label="${p.options.audio?'Mute':'Enable'} sound"`)}${btn('settings',icon('settings'),'iconbtn','aria-label="Settings"')}</div>`
+ `<div class="tools">${btn('players',badge(p.driver,'header')+
+  `<span><b>${safe(p.driver.name)}</b><strong>${money(p.money)}</strong></span><i></i>`,
+  'playerButton',`aria-label="Switch player, ${safe(p.driver.name)}, ${money(p.money)}" title="Switch player"`)}
+  ${btn('sound',icon(p.options.audio?'sound':'mute'),'iconbtn',`aria-label="${p.options.audio?'Mute':'Enable'} sound"`)}${btn('settings',icon('settings'),'iconbtn','aria-label="Settings"')}</div>`
 }
 function modal(title,body,name=''){
- openModal=name
  dialog.dataset.screen=name
- dialog.innerHTML=`<div class="modal-title"><h2 id="dialogtitle">${safe(title)}</h2>${btn('close',icon('close'),'iconbtn','aria-label="Close"')}</div><div class="modal-body">${body}</div>`
+ dialog.innerHTML=`<div class="modal-title"><h2 id="dialogtitle">${safe(title)}</h2>${players.choose||name==='changed'?'':btn('close',icon('close'),'iconbtn','aria-label="Close"')}</div><div class="modal-body">${body}</div>`
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
 function confirmAction(title,body,act,text){modal(title,`<p>${body}</p><div class="actions">${btn('close','Cancel','secondary')}${primary(act,text)}</div>`)}
-function close(){dialog.close();openModal=''}
+function close(){if(!players.choose&&dialog.dataset.screen!=='changed')dialog.close()}
+function playerMenu(){
+ const rows=players.list().map(({id,player},i)=>{
+  const active=!players.choose&&id===players.id
+  return btn('choose:'+id,`${badge(player.driver,'row'+i)}
+   <span><b>${safe(player.driver.name)}</b><small>${player.races} ${player.races===1?'race':'races'} · ${player.wins} ${player.wins===1?'win':'wins'}</small></span>
+   <span class="balance">${money(player.money)}${active?'<small>Playing</small>':''}</span>`,
+   'playerRow',active?'aria-current="true"':'')
+ }).join('')
+ const warning=page==='pilot'||page==='factory'?' Switching discards unsaved edits.':''
+ modal(players.choose?'Who’s racing?':'Switch player',
+  `<p>Each player has a separate balance, garage and career on this browser.${warning}</p>
+   <div class="playerList">${rows}</div>
+   ${primary('addPlayer','New player','pilot')}
+   <div class="footnote">${players.persistent?'Change your name and helmet in Driver.':temporaryWarning}</div>`,'players')
+}
+function addPlayer(){
+ const starter=defaultSave()
+ modal('New player',`<p>Start with ${money(starter.money)} and a ${safe(current(starter).name)}.</p>
+  <form id="newPlayer">
+   <label for="playerName">Player name</label>
+   <input id="playerName" maxlength="20" autocomplete="off" required placeholder="Enter a nickname" aria-describedby="playerError">
+   <div id="playerError" role="alert"></div>
+   <div class="actions">${btn('players','Back','secondary')}<button type="submit" class="primary">Create player</button></div>
+  </form>`,'newPlayer')
+ const field=$('#playerName')
+ field.oninput=()=>{$('#playerError').textContent=''}
+ field.focus()
+}
+dialog.addEventListener('submit',e=>{
+ if(e.target.id!=='newPlayer')return
+ e.preventDefault()
+ const field=$('#playerName')
+ if(!players.create(field.value)){
+  $('#playerError').textContent=field.value.trim()?'That name is taken. Choose another.':'Enter a player name.'
+  field.focus()
+  return
+ }
+ loadPlayer()
+ toast('Welcome, '+p.driver.name)
+})
+dialog.addEventListener('cancel',e=>{
+ if(dialog.dataset.screen==='changed')e.preventDefault()
+ if(players.choose){
+  e.preventDefault()
+  if(dialog.dataset.screen==='newPlayer')playerMenu()
+ }
+})
 function raceMenu(){
  const index=courseIndex(),t=tracks[index],cup=currentCup(),fixed=inCup(),car=current(p)
  const text=mode==='quick'?'Start Race':mode==='franchise'&&!p.team?'Create Team':mode==='franchise'&&!p.team.active?'Recruit Driver':fixed?'Round '+(cup.round+1)+' of 5':cup?'View Results':mode==='series'?'Set Up Series':'Start Season'
@@ -73,9 +156,10 @@ function difficulty(){modal('Difficulty',segment('level',[['easy','Easy'],['norm
 function settings(){
  const opt=p.options
  const s=(label,id,choices=[[true,'On'],[false,'Off']])=>`<div class="setting"><b>${label}</b>${segment('option:'+id,choices,opt[id])}</div>`
- modal('Settings',s('Steering assist','assist')+s('Auto throttle','auto')+s('Camera','hood',[[false,'Chase'],[true,'Hood']])+s('Speed','units',[['mph','MPH'],['km/h','KM/H']])+s('Graphics','detail',[['auto','Auto'],['low','Low'],['high','High']])+s('Sound','audio')+
+ modal('Settings',btn('players',icon('team')+'Switch player','secondary')+
+ s('Steering assist','assist')+s('Auto throttle','auto')+s('Camera','hood',[[false,'Chase'],[true,'Hood']])+s('Speed','units',[['mph','MPH'],['km/h','KM/H']])+s('Graphics','detail',[['auto','Auto'],['low','Low'],['high','High']])+s('Sound','audio')+
  '<p>Hold the left or right control to steer. Brake for turns and get close behind a rival to slipstream. Steering assist helps you follow the bends. Switching off auto throttle adds a gas pedal.</p><p>Keyboard controls are A/D or ←/→ to steer, S/↓ or Space to brake and W/↑ for gas. C changes camera and Esc pauses.</p>'+
- `<div class="footnote">${p.races} starts · ${p.wins} wins · ${p.titles} titles<br>${canSave?'Progress saves on this browser.':'Storage unavailable. Progress lasts until you leave.'}</div>`,'settings')
+ `<div class="footnote">${p.races} starts · ${p.wins} wins · ${p.titles} titles<br>${players.persistent?'Progress saves on this browser.':temporaryWarning}</div>`,'settings')
 }
 function team(){
  const t=p.team,d=drivers.find(d=>d.id===t?.active)
@@ -151,6 +235,7 @@ function trialResults(race,track){
 }
 async function start(){
  if(locked)return
+ if(players.changed()){checkOtherTab();return}
  locked=true
  const c=trial||mode==='quick'?null:currentCup()||newCup(p,mode)
  if(!trial)save()
@@ -199,6 +284,14 @@ document.addEventListener('click',e=>{
  enableAudio()
  if((!live||live.finished)&&b!=='rev')sound.click()
  switch(a){
+  case 'players':playerMenu();break
+  case 'addPlayer':addPlayer();break
+  case 'choose':{
+    const choosing=players.choose
+    if(!players.select(b)){playerMenu();break}
+    if(choosing||players.player!==p){loadPlayer();toast('Now racing as '+p.driver.name)}
+    else close()
+    break}
   case 'page':goPage(b);break
   case 'sound':setOption('audio',String(!p.options.audio));break
   case 'settings':settings();break
@@ -247,6 +340,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&page==='race'&&e.target===document.body){enableAudio();startingMode()}
 })
 dialog.addEventListener('click',e=>{if(e.target===dialog&&e.clientY!==0){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}})
-render()
-if(!canSave)toast('Storage is unavailable. Progress lasts until you leave.')
+loadPlayer()
+if(players.choose)playerMenu()
+else if(!players.persistent)toast(temporaryWarning)
 

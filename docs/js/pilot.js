@@ -13,7 +13,7 @@ const pressed=on=>'aria-pressed="'+on+'"'
 const fmt=n=>String(n).padStart(2,'0')
 const valid=n=>Number.isInteger(n)&&n>0&&n<=99
 
-function badge(o,i){
+export function badge(o,i){
  const {helmet,suit,accent,visor,pattern}=o
  const trim=pattern==='solid'?'':pattern==='bolt'?'<path d="M8 26 27 15l-6 8L36 20 16 34l7-9Z"/>':pattern==='check'?'<path d="M9 23h6v6H9zm6-6h6v6h-6zm6 6h6v6h-6zm-6 6h6v6h-6z"/>':'<path d="M6 22 33 9 14 27 33 15l-9 13-16 3Z"/>'
  return `<svg viewBox="0 0 60 48" aria-hidden="true">
@@ -27,7 +27,7 @@ function badge(o,i){
  <path d="m40 33 8-1m-8 4 8-1M13 16q6-11 20-9" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.7"/></svg>`
 }
 
-export function pilotEditor({p,main,goPage,save,toast}){
+export function pilotEditor({p,main,goPage,save,toast,signal,canRename}){
  let draft,tab='profile',camera='face',view,token=0,drawId=0,active=false
  const profile=()=>driverProfile(draft)
  const car=()=>current(p)
@@ -108,6 +108,9 @@ export function pilotEditor({p,main,goPage,save,toast}){
     if(!draft.name.trim()||!valid(draft.number)){
       tab='profile';fields();toast('Enter a name and a driver number from 1 to 99.');return
     }
+    if(!canRename(draft.name)){
+      tab='profile';fields();$('#pilotName').focus();toast('That player name is taken. Choose another.');return
+    }
     p.driver=profile()
     save()
     draft=null;tab='profile';camera='face'
@@ -128,10 +131,10 @@ export function pilotEditor({p,main,goPage,save,toast}){
     }
    }else return
    redraw()
- })
+ },{signal})
  main.addEventListener('change',e=>{
   if(!active||!e.target.dataset.profile)return
   draft[e.target.dataset.profile]=e.target.value;redraw()
- })
+ },{signal})
  return {open,stop,action}
 }
