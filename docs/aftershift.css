@@ -374,6 +374,9 @@ dialog[data-screen=specs] .modal-body{background:#eee9dc;color:#191714}
 .teamPage .row:not(:has(img)),.standings>div{background-color:#171411a8}
 .teamPage .row.selected,.standings .me{background-color:#47240fee;border-color:var(--flare)}
 .teamPage button.row:hover{background-color:#352c24}
+.saveNote{display:flex;align-items:center;gap:.5em;margin-top:14px;color:var(--dim);font:500 14px/1.4 var(--sans)}
+.saveNote .ico{width:16px;height:16px;color:var(--paper)}
+.saveNote.warning{color:#ff986d}
 .cup .row{height:clamp(70px,12dvh,144px);border:0}
 .cup .row.selected{color:var(--paper)}
 .cup .row .outline{width:17%;height:66%}

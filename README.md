@@ -75,9 +75,13 @@ The 3D cars, track layouts and surrounding scenery are original approximations. 
 
 ## Saved progress
 
-Progress saves between races in local storage on the current browser, device and site. Opening the game at another address starts a separate save. Aftershift can read existing Apex Racing saves on the same origin. Old showroom cars map to the current nine, with the Vega GT becoming the Corvette. Builds on a current chassis keep their paint and purchased parts, and the game recalculates their performance from the installed parts. Earlier custom cars without a matching chassis retain their original performance.
+Aftershift keeps one automatic save in this browser on this device. Each new browser profile starts with its own $85,000 and Corvette. There's no sign-in or player menu. If two people share a device, use separate browser profiles to keep their saves apart. Progress stays local to the site and does not sync across devices.
 
-Unsaved drafts last only during the current session and may be replaced by selecting a different base car. Reloading mid-race retains the pre-race standings. Private browsing and clearing site data may remove progress.
+Creating a team, signing a teammate, changing your garage and finishing a race all save immediately. Reopen the same game link in the same browser to continue. **Franchise** remembers your team, purse, calendar and standings. If you leave during a race, resume from the start of that round. A finished round pays out once.
+
+Unsaved drafts last only during the current session and may be replaced by selecting a different base car. Private browsing and clearing site data may remove progress. If storage is blocked, changes last only in the current tab.
+
+Aftershift can read existing Apex Racing saves on the same origin. Old showroom cars map to the current nine, with the Vega GT becoming the Corvette. Builds on a current chassis keep their paint and purchased parts, and the game recalculates their performance from the installed parts. Earlier custom cars without a matching chassis retain their original performance.
 
 ## Validation
 
